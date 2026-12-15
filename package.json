@@ -1,0 +1,48 @@
+{
+	"name": "window-zoom-step",
+	"displayName": "Window Zoom Step",
+	"description": "Zoom the VS Code or VSCodium window in configurable steps (default 0.25) instead of whole levels.",
+	"publisher": "local",
+	"version": "0.1.0",
+	"license": "MIT",
+	"engines": {
+		"vscode": "^1.80.0"
+	},
+	"categories": ["Other"],
+	"main": "./extension.js",
+	"activationEvents": [],
+	"contributes": {
+		"commands": [
+			{
+				"command": "windowZoomStep.zoomIn",
+				"title": "Zoom In (Small Step)",
+				"category": "View"
+			},
+			{
+				"command": "windowZoomStep.zoomOut",
+				"title": "Zoom Out (Small Step)",
+				"category": "View"
+			}
+		],
+		"configuration": {
+			"title": "Window Zoom Step",
+			"properties": {
+				"windowZoomStep.step": {
+					"type": "number",
+					"default": 0.25,
+					"minimum": 0.05,
+					"maximum": 1,
+					"description": "Amount added to or subtracted from window.zoomLevel per keypress. Each whole level is 20%."
+				}
+			}
+		},
+		"keybindings": [
+			{ "key": "ctrl+=", "mac": "cmd+=", "command": "windowZoomStep.zoomIn" },
+			{ "key": "ctrl+shift+=", "mac": "cmd+shift+=", "command": "windowZoomStep.zoomIn" },
+			{ "key": "ctrl+numpad_add", "mac": "cmd+numpad_add", "command": "windowZoomStep.zoomIn" },
+			{ "key": "ctrl+-", "mac": "cmd+-", "command": "windowZoomStep.zoomOut" },
+			{ "key": "ctrl+shift+-", "mac": "cmd+shift+-", "command": "windowZoomStep.zoomOut" },
+			{ "key": "ctrl+numpad_subtract", "mac": "cmd+numpad_subtract", "command": "windowZoomStep.zoomOut" }
+		]
+	}
+}
